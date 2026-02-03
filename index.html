@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sample Text Animation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .text {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Sample Text Appearing Every 0.2 Seconds</h2>
+    <div id="container"></div>
+
+    <script>
+        const container = document.getElementById("container");
+        let count = 0;
+        const maxCount = 100;
+
+        const interval = setInterval(() => {
+            if (count >= maxCount) {
+                clearInterval(interval);
+                return;
+            }
+
+            const p = document.createElement("p");
+            p.className = "text";
+            p.textContent = "sample text";
+            container.appendChild(p);
+
+            count++;
+        }, 200); // 0.2 seconds
+    </script>
+
+</body>
+</html>
